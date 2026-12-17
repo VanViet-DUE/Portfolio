@@ -262,7 +262,7 @@
   });
 
   /* --------------------------------------------------------------------------
-     7. QUICK CONTACT FORM (MAILTO)
+     7. QUICK CONTACT FORM (GMAIL WEB COMPOSE)
      -------------------------------------------------------------------------- */
   const quickForm = document.getElementById('quickContactForm');
   if (quickForm) {
@@ -276,8 +276,9 @@
       const fullBody = encodeURIComponent(
         `Xin chào Võ Văn Việt,\n\nNgười gửi: ${name}\n\n${message}\n\nTrân trọng.`
       );
-      window.location.href = `mailto:vanvie0973@gmail.com?subject=${fullSubject}&body=${fullBody}`;
-      showToast('Đang mở ứng dụng Email của bạn...');
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=vanvie0973@gmail.com&su=${fullSubject}&body=${fullBody}`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      showToast('Đang mở Gmail để gửi thư...');
     });
   }
 
