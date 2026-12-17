@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Võ Văn Việt | Portfolio — Tin học Quản lý & Triển khai Hệ thống Doanh nghiệp</title>
+  <meta
+    name="description"
+    content="Portfolio cá nhân của Võ Văn Việt — Sinh viên năm 4 chuyên ngành Tin học Quản lý, Trường Đại học Kinh tế – Đại học Đà Nẵng. Định hướng Thực tập sinh Triển khai hệ thống phần mềm quản trị doanh nghiệp & Phân tích nghiệp vụ (BA)."
+  />
+
+  <!-- Google Fonts: Be Vietnam Pro (Vietnamese-native) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Interactive Neural Network Background -->
+  <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Trang chủ Võ Văn Việt">
+        <span class="brand-mark brand-mark-avatar">
+          <img src="./Picture/avatar.jpg" alt="Võ Văn Việt" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Võ Văn Việt</span>
+          <span class="brand-sub">MIS • DUE • BA & ERP</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#about" class="nav-link">Giới thiệu</a>
+        <a href="#education" class="nav-link">Học vấn</a>
+        <a href="#projects" class="nav-link">Dự án</a>
+        <a href="#skills" class="nav-link">Kỹ năng</a>
+        <a href="#achievements" class="nav-link">Thành tích</a>
+        <a href="#references" class="nav-link">Tham chiếu</a>
+        <a href="#contact" class="nav-link">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-btn active-fx"
+          id="neuralToggle"
+          type="button"
+          aria-label="Bật/tắt hiệu ứng mạng nơ-ron"
+          title="Bật/tắt hiệu ứng mạng nơ-ron"
+          aria-pressed="true"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="2.5"></circle>
+            <circle cx="18" cy="6" r="2.5"></circle>
+            <circle cx="12" cy="18" r="2.5"></circle>
+            <path d="M8.2 7.2 11 15.6"></path>
+            <path d="M15.8 7.2 13 15.6"></path>
+            <path d="M8.5 6h7"></path>
+          </svg>
+        </button>
+
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Chuyển đổi giao diện Sáng/Tối"
+          title="Chuyển đổi giao diện Sáng/Tối"
+        >
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">
+          Kết nối ngay
+        </a>
+
+        <button
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Điều hướng di động">
+    <a href="#about" class="nav-link">Giới thiệu</a>
+    <a href="#education" class="nav-link">Học vấn</a>
+    <a href="#projects" class="nav-link">Kinh nghiệm & Dự án</a>
+    <a href="#skills" class="nav-link">Kỹ năng</a>
+    <a href="#achievements" class="nav-link">Thành tích & Chứng nhận</a>
+    <a href="#references" class="nav-link">Người tham chiếu</a>
+    <a href="#contact" class="nav-link">Liên hệ</a>
+  </nav>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Sẵn sàng ứng tuyển Thực tập • TP. Đà Nẵng</span>
+          </div>
+
+          <p class="hero-eyebrow">Xin chào, tôi là</p>
+          <h1 class="hero-title">Võ Văn Việt</h1>
+          <p class="hero-role">
+            <strong>Thực tập sinh Triển khai Hệ thống Phần mềm Quản trị Doanh nghiệp</strong>
+            <br />Phân tích Nghiệp vụ (BA) • Thiết kế UX/UI • Phát triển Hệ thống Web
+          </p>
+
+          <p class="hero-desc">
+            Sinh viên năm 4 chuyên ngành <strong>Tin học Quản lý</strong> tại Trường Đại học Kinh tế – Đại học Đà Nẵng.
+            Tôi kết nối tư duy nghiệp vụ với giải pháp công nghệ để khảo sát yêu cầu, thiết kế hệ thống, kiểm thử,
+            triển khai phần mềm và hỗ trợ người dùng hiệu quả.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Xem dự án thực tế</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/VanViet-DUE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
+              </svg>
+              <span>GitHub: VanViet-DUE</span>
+            </a>
+
+            <a href="#achievements" class="btn btn-ghost">
+              Chứng nhận & Thành tích
+            </a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <a href="mailto:vanvie0973@gmail.com" class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>vanvie0973@gmail.com</span>
+            </a>
+
+            <a href="tel:0973354367" class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>0973 354 367</span>
+            </a>
+
+            <span class="meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Xã Phú Ninh, TP. Đà Nẵng</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Executive Profile Card -->
+        <aside class="profile-card" aria-label="Tóm tắt hồ sơ Võ Văn Việt">
+          <div class="profile-header">
+            <div class="avatar-wrap">
+              <div class="avatar-inner">
+                <img
+                  src="./Picture/avatar.jpg"
+                  alt="Ảnh chân dung Võ Văn Việt"
+                  class="avatar-photo"
+                />
+              </div>
+            </div>
+
+            <div class="profile-id">
+              <h2>Võ Văn Việt</h2>
+              <p>Trường ĐH Kinh tế – ĐH Đà Nẵng (DUE)</p>
+              <span class="profile-tag">Lớp 49K14.1 • Tin học Quản lý</span>
+            </div>
+          </div>
+
+          <div class="profile-stats">
+            <div class="stat-box">
+              <div class="stat-value">3.38<span>/4.00</span></div>
+              <div class="stat-label">GPA tích lũy • Học tập Xuất sắc 2025–2026</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value gold">Top 30</div>
+              <div class="stat-label">Cuộc thi học thuật MIS Talent 2026 (NEU)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">2×</div>
+              <div class="stat-label">Danh hiệu Sinh viên 5 tốt cấp trường</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">3+</div>
+              <div class="stat-label">Dự án BA & Hệ thống quản lý thực tế</div>
+            </div>
+          </div>
+
+          <div class="profile-focus">
+            <div class="profile-focus-title">Trọng tâm chuyên môn</div>
+            <div class="focus-pills">
+              <span class="focus-pill">Triển khai Phần mềm</span>
+              <span class="focus-pill">Business Analysis</span>
+              <span class="focus-pill">Figma UX/UI</span>
+              <span class="focus-pill">Django / C#</span>
+              <span class="focus-pill">AI Tools</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: GIỚI THIỆU VỀ TÔI
+         ==================================================================== -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 • Giới thiệu bản thân</span>
+          <h2 class="section-title">Định hướng nghề nghiệp & Giá trị mang lại</h2>
+          <p class="section-subtitle">
+            Kết hợp kiến thức công nghệ thông tin, tư duy phân tích quy trình và trải nghiệm thực chiến qua các dự án số hóa.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <h3>Mục tiêu nghề nghiệp</h3>
+            <p>
+              Là sinh viên năm 4 chuyên ngành <strong>Tin học Quản lý</strong> tại Trường Đại học Kinh tế – Đại học Đà Nẵng,
+              tôi mong muốn ứng tuyển vị trí <strong>Thực tập sinh Triển khai hệ thống phần mềm quản trị doanh nghiệp</strong>.
+            </p>
+            <p>
+              Tôi hướng tới việc vận dụng nền tảng công nghệ thông tin, tư duy phân tích logic và hiểu biết về quy trình nghiệp vụ
+              vào quá trình <strong>khảo sát nhu cầu khách hàng, cấu hình, kiểm thử, triển khai phần mềm và hỗ trợ người dùng</strong>.
+            </p>
+            <p>
+              Đồng thời, tôi luôn chủ động học hỏi để tích lũy kinh nghiệm thực tiễn, nâng cao năng lực chuyên môn và phát triển
+              trở thành chuyên viên tư vấn, triển khai các giải pháp phần mềm quản trị doanh nghiệp chuyên nghiệp.
+            </p>
+            <div class="about-quote">
+              “Một hệ thống phần mềm thành công không chỉ chạy đúng về mặt kỹ thuật, mà còn phải giải quyết đúng bài toán
+              nghiệp vụ và dễ dàng đi vào vận hành thực tế của người dùng.”
+            </div>
+          </div>
+
+          <div class="pillars-grid reveal">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6"></path>
+                  <path d="M16 13H8"></path>
+                  <path d="M16 17H8"></path>
+                  <path d="M10 9H8"></path>
+                </svg>
+              </div>
+              <h3>Phân tích Nghiệp vụ (BA)</h3>
+              <p>
+                Trực tiếp khảo sát đơn vị sử dụng, thu thập yêu cầu, chuẩn hóa quy trình và xây dựng tài liệu BA rõ ràng, dễ đối chiếu.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <h3>Thiết kế UX/UI & Hệ thống Web</h3>
+              <p>
+                Chuyển hóa yêu cầu nghiệp vụ thành giao diện trực quan trên Figma và phát triển ứng dụng web với HTML/CSS/JS, Django, C#.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+              </div>
+              <h3>Triển khai & Hỗ trợ vận hành</h3>
+              <p>
+                Cấu hình, kiểm thử, chuẩn hóa quy trình lưu trữ – vận hành và có nền tảng hạ tầng mạng, thiết bị ngoại vi để xử lý sự cố nhanh.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3>Lãnh đạo nhóm & Ứng dụng AI</h3>
+              <p>
+                Kinh nghiệm dẫn dắt nhóm dự án học thuật, giao tiếp – thuyết trình tự tin và ứng dụng linh hoạt công cụ AI để tối ưu năng suất.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: THÔNG TIN HỌC VẤN
+         ==================================================================== -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 • Học vấn</span>
+          <h2 class="section-title">Nền tảng đào tạo chuyên môn</h2>
+          <p class="section-subtitle">
+            Được đào tạo bài bản về giao thoa giữa quản trị kinh doanh, hệ thống thông tin và công nghệ phần mềm.
+          </p>
+        </div>
+
+        <div class="edu-card reveal">
+          <div>
+            <div class="edu-badge-row">
+              <span class="badge badge-blue">2023 – Nay</span>
+              <span class="badge badge-emerald">Sinh viên năm 4</span>
+              <span class="badge badge-gold">Học tập loại Xuất sắc 2025–2026</span>
+            </div>
+
+            <h3 class="edu-school">Trường Đại học Kinh tế – Đại học Đà Nẵng (DUE)</h3>
+            <p class="edu-major">Chuyên ngành: Tin học Quản lý • Lớp 49K14.1</p>
+
+            <p class="edu-desc">
+              Chương trình đào tạo tập trung vào việc phân tích bài toán doanh nghiệp, thiết kế kiến trúc hệ thống thông tin,
+              quản trị cơ sở dữ liệu và triển khai các giải pháp số hóa quy trình vận hành cho tổ chức.
+            </p>
+
+            <div class="edu-highlights">
+              <div class="edu-highlight-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Phân tích & Thiết kế Hệ thống Thông tin</span>
+              </div>
+              <div class="edu-highlight-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Quản trị Cơ sở dữ liệu & Thiết kế Web</span>
+              </div>
+              <div class="edu-highlight-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Hệ thống Quản trị Doanh nghiệp & Quản lý Dự án</span>
+              </div>
+              <div class="edu-highlight-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Ứng dụng AI & Giao lưu Sinh viên Quốc tế</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gpa-panel">
+            <div class="gpa-ring-wrap" aria-label="Điểm GPA 3.38 trên 4.00">
+              <svg viewBox="0 0 140 140">
+                <defs>
+                  <linearGradient id="gpaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#60a5fa" />
+                    <stop offset="100%" stop-color="#f5c451" />
+                  </linearGradient>
+                </defs>
+                <circle class="gpa-ring-bg" cx="70" cy="70" r="60"></circle>
+                <circle class="gpa-ring-fill" cx="70" cy="70" r="60"></circle>
+              </svg>
+              <div class="gpa-center">
+                <span class="gpa-number">3.38</span>
+                <span class="gpa-scale">/ 4.00</span>
+              </div>
+            </div>
+            <div class="gpa-caption">GPA Tích lũy Hiện tại</div>
+            <div class="gpa-sub">Giấy khen Hiệu trưởng DUE • Sinh viên 5 tốt (2 năm)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: KINH NGHIỆM & DỰ ÁN THỰC TẾ (GẮN LINK GITHUB)
+         ==================================================================== -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-kicker">03 • Kinh nghiệm & Dự án thực tế</span>
+            <h2 class="section-title">Các hệ thống đã tham gia phân tích & xây dựng</h2>
+            <p class="section-subtitle">
+              Trải nghiệm thực tế từ thực tập BA tại đơn vị đào tạo đến vai trò trưởng nhóm thiết kế và lập trình hệ thống quản lý.
+            </p>
+          </div>
+          <a
+            href="https://github.com/VanViet-DUE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
+            </svg>
+            <span>Tất cả kho mã nguồn</span>
+          </a>
+        </div>
+
+        <!-- Flagship Projects from CV -->
+        <div class="projects-stack">
+          <!-- Project 1: VNUK (Bảo mật thông tin) -->
+          <article class="project-card confidential reveal">
+            <div>
+              <div class="project-top-meta">
+                <span class="badge badge-blue">Dự án thực tế</span>
+                <span class="badge badge-confidential">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  Bảo mật thông tin
+                </span>
+                <span class="project-period">Kỳ hè 2025 – 2026</span>
+              </div>
+
+              <h3 class="project-title">
+                Hệ thống Đào tạo Viện Nghiên cứu và Đào tạo Việt – Anh (VNUK), Đại học Đà Nẵng
+              </h3>
+
+              <div class="project-role">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                </svg>
+                <span>Vai trò: Thực tập sinh – Thành viên đội Phân tích nghiệp vụ (BA)</span>
+              </div>
+
+              <ul class="project-points">
+                <li>Làm việc trực tiếp với đơn vị sử dụng tại Viện VNUK để thu thập yêu cầu, khảo sát quy trình đào tạo và làm rõ bài toán nghiệp vụ.</li>
+                <li>Thiết kế giao diện web (wireframe/UI) bám sát hành trình người dùng cho các phân hệ quản lý đào tạo.</li>
+                <li>Xây dựng và hoàn thiện hệ thống tài liệu phân tích nghiệp vụ (BA) phục vụ đội phát triển và nghiệm thu.</li>
+              </ul>
+
+              <div class="project-tags">
+                <span class="tech-tag">Business Analysis</span>
+                <span class="tech-tag">Thu thập yêu cầu</span>
+                <span class="tech-tag">Tài liệu BA</span>
+                <span class="tech-tag">Figma UX/UI</span>
+                <span class="tech-tag">Hệ thống Đào tạo</span>
+              </div>
+            </div>
+
+            <div class="project-aside">
+              <span class="project-number" aria-hidden="true">01</span>
+              <div class="confidential-box">
+                <div class="confidential-box-head">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M12 8v4"></path>
+                    <path d="M12 16h.01"></path>
+                  </svg>
+                  <span>Dự án bảo mật thông tin</span>
+                </div>
+                <p>
+                  Tài liệu nghiệp vụ, thiết kế chi tiết và mã nguồn thuộc phạm vi bảo mật nội bộ của đơn vị sử dụng nên không công khai trên GitHub.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Quản lý văn bản điều hành Trường THPT -->
+          <article class="project-card reveal">
+            <div>
+              <div class="project-top-meta">
+                <span class="badge badge-blue">Dự án nhóm • Trưởng nhóm</span>
+                <span class="project-period">Kỳ 2 năm học 2025 – 2026</span>
+              </div>
+
+              <h3 class="project-title">
+                Hệ thống Quản lý Văn bản Điều hành Trường THPT
+              </h3>
+
+              <div class="project-role">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>Vai trò: Trưởng nhóm • Phân tích nghiệp vụ • Thiết kế UX/UI • Lập trình</span>
+              </div>
+
+              <ul class="project-points">
+                <li>Dẫn dắt nhóm dự án, trực tiếp khảo sát quy trình tiếp nhận, luân chuyển và xử lý văn bản thực tế tại trường học.</li>
+                <li>Thiết kế giao diện web và trực tiếp lập trình hệ thống số hóa, quản lý văn bản, tài liệu nội bộ.</li>
+                <li>Giúp chuẩn hóa quy trình lưu trữ, phân loại và tra cứu thông tin nhanh chóng, chính xác cho nhà trường.</li>
+              </ul>
+
+              <div class="project-tags">
+                <span class="tech-tag">Team Leader</span>
+                <span class="tech-tag">Khảo sát & BA</span>
+                <span class="tech-tag">Figma UX/UI</span>
+                <span class="tech-tag">Web Development</span>
+                <span class="tech-tag">Số hóa văn bản</span>
+              </div>
+            </div>
+
+            <div class="project-aside">
+              <span class="project-number" aria-hidden="true">02</span>
+              <div class="project-links">
+                <a
+                  href="https://github.com/VanViet-DUE/Quan_Ly_Van_Ban_Dieu_Hanh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
+                  </svg>
+                  <span>Xem mã nguồn GitHub</span>
+                </a>
+                <span class="project-period" style="text-align: right;">VanViet-DUE/Quan_Ly_Van_Ban_Dieu_Hanh</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Quản lý Cửa hàng Văn phòng phẩm -->
+          <article class="project-card reveal">
+            <div>
+              <div class="project-top-meta">
+                <span class="badge badge-blue">Dự án nhóm</span>
+                <span class="project-period">Kỳ 1 năm học 2025 – 2026</span>
+              </div>
+
+              <h3 class="project-title">
+                Hệ thống Hỗ trợ Quản lý Cửa hàng Văn phòng phẩm
+              </h3>
+
+              <div class="project-role">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20V10"></path>
+                  <path d="M18 20V4"></path>
+                  <path d="M6 20v-4"></path>
+                </svg>
+                <span>Vai trò: Thành viên nhóm • Phân tích quy trình • Thiết kế giao diện • Lập trình</span>
+              </div>
+
+              <ul class="project-points">
+                <li>Khảo sát thực tế tại cửa hàng, phân tích các điểm nghẽn trong khâu bán hàng, kiểm kê và nhập – xuất hàng hóa.</li>
+                <li>Cùng nhóm thiết kế giao diện trực quan và xây dựng hệ thống tối ưu quy trình bán hàng, theo dõi tồn kho và vận hành cửa hàng.</li>
+              </ul>
+
+              <div class="project-tags">
+                <span class="tech-tag">Phân tích quy trình</span>
+                <span class="tech-tag">Thiết kế Hệ thống</span>
+                <span class="tech-tag">Quản lý bán hàng & Kho</span>
+                <span class="tech-tag">UI/UX & Lập trình</span>
+              </div>
+            </div>
+
+            <div class="project-aside">
+              <span class="project-number" aria-hidden="true">03</span>
+              <div class="project-links">
+                <a
+                  href="https://github.com/DinhKhoa/projectmobile_nhom2__conu_bookstore"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
+                  </svg>
+                  <span>GitHub: Conu Bookstore</span>
+                </a>
+                <span class="project-period" style="text-align: right;">DinhKhoa/projectmobile_nhom2__conu_bookstore</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Additional Featured GitHub Repositories -->
+        <div class="reveal">
+          <div class="repos-block-header">
+            <h3 class="repos-block-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
+              </svg>
+              <span>Các kho dự án & sản phẩm tiêu biểu khác trên GitHub</span>
+            </h3>
+            <span class="project-period">github.com/VanViet-DUE</span>
+          </div>
+
+          <div class="repos-grid">
+            <article class="repo-card">
+              <div>
+                <div class="repo-head">
+                  <div>
+                    <span class="repo-owner">VanViet-DUE /</span>
+                    <a
+                      href="https://github.com/VanViet-DUE/Diem_danh_bang_khuon_mat"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="repo-name"
+                    >Diem_danh_bang_khuon_mat</a>
+                  </div>
+                  <span class="badge badge-blue">AI / CV</span>
+                </div>
+                <p class="repo-desc">
+                  Hệ thống tự động hóa điểm danh bằng nhận diện khuôn mặt, hỗ trợ theo dõi chuyên cần nhanh chóng.
+                </p>
+              </div>
+              <div class="repo-footer">
+                <div class="repo-actions">
+                  <a
+                    href="https://github.com/VanViet-DUE/Diem_danh_bang_khuon_mat"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-action-code"
+                  >
+                    <span>Mã nguồn GitHub →</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="repo-card">
+              <div>
+                <div class="repo-head">
+                  <div>
+                    <span class="repo-owner">VanViet-DUE /</span>
+                    <a
+                      href="https://viefina.onrender.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="repo-name"
+                    >VieFina</a>
+                  </div>
+                  <span class="badge badge-emerald">Live Demo</span>
+                </div>
+                <p class="repo-desc">
+                  Ứng dụng giải pháp tài chính số VieFina giúp quản lý thu chi, lập kế hoạch và theo dõi ngân sách.
+                </p>
+              </div>
+              <div class="repo-footer">
+                <div class="repo-actions">
+                  <a
+                    href="https://viefina.onrender.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-action-live"
+                  >
+                    <span>Truy cập Web ↗</span>
+                  </a>
+                  <a
+                    href="https://github.com/VanViet-DUE/VieFina"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-action-code"
+                  >
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="repo-card">
+              <div>
+                <div class="repo-head">
+                  <div>
+                    <span class="repo-owner">VanViet-DUE / QuanlyDuan</span>
+                    <a
+                      href="https://quanly-duan-beta.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="repo-name"
+                    >Quản trị dự án nhóm</a>
+                  </div>
+                  <span class="badge badge-emerald">Live Demo</span>
+                </div>
+                <p class="repo-desc">
+                  Hệ thống quản trị dự án nhóm hỗ trợ phân công đầu việc, theo dõi tiến độ và cộng tác nhóm hiệu quả.
+                </p>
+              </div>
+              <div class="repo-footer">
+                <div class="repo-actions">
+                  <a
+                    href="https://quanly-duan-beta.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-action-live"
+                  >
+                    <span>Truy cập Web ↗</span>
+                  </a>
+                  <a
+                    href="https://github.com/VanViet-DUE/QuanlyDuan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-action-code"
+                  >
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: KỸ NĂNG CHUYÊN MÔN & NĂNG LỰC
+         ==================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 • Kỹ năng</span>
+          <h2 class="section-title">Bộ năng lực chuyên môn & kỹ thuật</h2>
+          <p class="section-subtitle">
+            Cân bằng giữa kỹ năng phân tích nghiệp vụ, phát triển phần mềm, thiết kế UX/UI và xử lý hạ tầng thực tế.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Phân tích nghiệp vụ -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+              </div>
+              <h3>Phân tích nghiệp vụ (BA)</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Khảo sát thực tế</span>
+              <span class="skill-chip">Phân tích yêu cầu</span>
+              <span class="skill-chip">Viết tài liệu BA</span>
+              <span class="skill-chip">Chuẩn hóa quy trình</span>
+            </div>
+          </article>
+
+          <!-- Lập trình & Web -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3>Lập trình & Web</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">HTML</span>
+              <span class="skill-chip">CSS</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">Django</span>
+              <span class="skill-chip">C#</span>
+            </div>
+          </article>
+
+          <!-- Thiết kế -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                </svg>
+              </div>
+              <h3>Thiết kế UX/UI & Đồ họa</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Figma (UX/UI)</span>
+              <span class="skill-chip">Adobe Illustrator</span>
+              <span class="skill-chip">Canva</span>
+            </div>
+          </article>
+
+          <!-- Công cụ AI -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                </svg>
+              </div>
+              <h3>Công cụ AI</h3>
+            </div>
+            <p class="skill-detail-text">
+              Sử dụng linh hoạt các công cụ AI để phân tích giải pháp, tự động hóa tác vụ, hỗ trợ viết tài liệu và tối ưu hóa mã nguồn.
+            </p>
+            <div class="skill-chips">
+              <span class="skill-chip">Thiết kế tác nhân AI</span>
+              <span class="skill-chip">Tối ưu hóa code</span>
+            </div>
+          </article>
+
+          <!-- Hạ tầng & Phần cứng (Wide) -->
+          <article class="skill-card wide reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="16" height="16" x="4" y="4" rx="2"></rect>
+                  <rect width="6" height="6" x="9" y="9" rx="1"></rect>
+                  <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+                </svg>
+              </div>
+              <h3>Hạ tầng mạng & Phần cứng</h3>
+            </div>
+            <p class="skill-detail-text">
+              Quản trị mạng cơ bản (chia mạng, bấm dây mạng, xử lý lỗi kết nối); sử dụng thành thạo dụng cụ đo kiểm, hàn mạch; kiểm tra, hàn nối và khắc phục lỗi phần cứng cơ bản trên thiết bị ngoại vi, âm thanh – trình chiếu.
+            </p>
+            <div class="skill-chips">
+              <span class="skill-chip">Chia mạng & Bấm dây mạng</span>
+              <span class="skill-chip">Xử lý sự cố mạng</span>
+              <span class="skill-chip">Đo kiểm & Hàn mạch</span>
+              <span class="skill-chip">Thiết bị ngoại vi & Âm thanh – Trình chiếu</span>
+            </div>
+          </article>
+
+          <!-- Tin học văn phòng -->
+          <article class="skill-card reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                  <path d="M3 9h18M3 15h18M9 3v18"></path>
+                </svg>
+              </div>
+              <h3>Tin học văn phòng</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Microsoft Word</span>
+              <span class="skill-chip">Microsoft PowerPoint</span>
+              <span class="skill-chip">Microsoft Excel</span>
+            </div>
+          </article>
+
+          <!-- Kỹ năng mềm -->
+          <article class="skill-card wide reveal">
+            <div class="skill-card-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3>Kỹ năng mềm & Phong cách làm việc</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Giao tiếp chuyên nghiệp</span>
+              <span class="skill-chip">Thuyết trình</span>
+              <span class="skill-chip">Làm việc nhóm & Dẫn dắt</span>
+              <span class="skill-chip">Tư duy logic</span>
+              <span class="skill-chip">Giải quyết vấn đề</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: THÀNH TÍCH, GIẢI THƯỞNG & THƯ VIỆN CHỨNG NHẬN
+         ==================================================================== -->
+    <section class="section section-alt" id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 • Thành tích & Chứng nhận</span>
+          <h2 class="section-title">Ghi nhận học thuật & Đóng góp cộng đồng</h2>
+          <p class="section-subtitle">
+            Những cột mốc đáng tự hào trong học tập, các cuộc thi học thuật cấp quốc gia, giao lưu quốc tế và công tác Đoàn – Hội.
+          </p>
+        </div>
+
+        <!-- 3 Highlight Honors from CV -->
+        <div class="honors-strip reveal">
+          <article class="honor-card">
+            <div class="honor-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </div>
+            <div class="honor-year">2026 • HỌC THUẬT QUỐC GIA</div>
+            <h3>Top 30 Cuộc thi học thuật MIS Talent 2026</h3>
+            <p>
+              Chủ đề <em>“Thiết kế tác nhân AI”</em>, do Khoa Hệ thống Thông tin Quản lý – Đại học Kinh tế Quốc dân (NEU) tổ chức.
+            </p>
+          </article>
+
+          <article class="honor-card">
+            <div class="honor-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <div class="honor-year">NĂM HỌC 2025 – 2026</div>
+            <h3>Giấy khen Hiệu trưởng Trường ĐH Kinh tế – ĐH Đà Nẵng</h3>
+            <p>
+              Đạt thành tích học tập loại <strong>Xuất sắc</strong> năm học 2025 – 2026, duy trì GPA tích lũy 3.38/4.00.
+            </p>
+          </article>
+
+          <article class="honor-card">
+            <div class="honor-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="honor-year">2023 – 2024 & 2025 – 2026</div>
+            <h3>Danh hiệu Sinh viên 5 tốt cấp trường (2 năm)</h3>
+            <p>
+              Ghi nhận sự phát triển toàn diện về Đạo đức tốt, Học tập tốt, Thể lực tốt, Tình nguyện tốt và Hội nhập tốt.
+            </p>
+          </article>
+        </div>
+
+        <!-- Certificate & Award Image Gallery Header + Filter -->
+        <div class="section-header-row reveal" style="margin-bottom: 26px;">
+          <div>
+            <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">
+              Thư viện Chứng nhận & Giấy khen thực tế
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              Nhấp vào từng ảnh để xem chi tiết toàn màn hình.
+            </p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Lọc chứng nhận theo danh mục">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+              Tất cả (5)
+            </button>
+            <button type="button" class="filter-tab" data-filter="academic" role="tab" aria-selected="false">
+              Học tập & Học thuật (1)
+            </button>
+            <button type="button" class="filter-tab" data-filter="community" role="tab" aria-selected="false">
+              Đoàn – Hội & Quốc tế (4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid with Real Images from Picture/ -->
+        <div class="gallery-grid" id="certGallery">
+          <!-- Cert 1: MIS Talent 2026 -->
+          <article
+            class="cert-card reveal"
+            data-category="academic"
+            data-src="./Picture/HocTap/Top 30 cuộc thi MIS Talent.png"
+            data-title="Chứng nhận Top 30 Cuộc thi MIS Talent 2026"
+            data-issuer="Khoa Hệ thống Thông tin Quản lý – Trường Công nghệ (NCT) – Đại học Kinh tế Quốc dân (NEU) • Hà Nội, 30/07/2026"
+            tabindex="0"
+            role="button"
+            aria-label="Xem ảnh Chứng nhận Top 30 Cuộc thi MIS Talent 2026"
+          >
+            <div class="cert-thumb">
+              <img
+                src="./Picture/HocTap/Top 30 cuộc thi MIS Talent.png"
+                alt="Chứng nhận Top 30 Cuộc thi MIS Talent 2026 của Võ Văn Việt"
+                loading="lazy"
+              />
+              <span class="cert-zoom-hint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6M8 11h6"></path>
+                </svg>
+                Xem lớn
+              </span>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta">
+                <span class="badge badge-gold">Học thuật</span>
+                <span class="cert-date">30/07/2026</span>
+              </div>
+              <h4 class="cert-title">Top 30 Cuộc thi học thuật MIS Talent 2026</h4>
+              <p class="cert-issuer">
+                Đại học Kinh tế Quốc dân (NEU) – Khoa Hệ thống Thông tin Quản lý. Chủ đề “Thiết kế tác nhân AI”.
+              </p>
+            </div>
+          </article>
+
+          <!-- Cert 2: Giao lưu sinh viên Việt - Hàn -->
+          <article
+            class="cert-card reveal"
+            data-category="community"
+            data-src="./Picture/DoanHoi/Chứng nhận tham gioa giao lưu sinh viên Việt hàn.jpg"
+            data-title="Certificate of Participation — Giao lưu Văn hóa Sinh viên Việt – Hàn"
+            data-issuer="Trường ĐH Kinh tế – ĐH Đà Nẵng (DUE) × Sahmyook University (Hàn Quốc) • Đà Nẵng, 16/01/2026"
+            tabindex="0"
+            role="button"
+            aria-label="Xem ảnh Chứng nhận Giao lưu sinh viên Việt Hàn"
+          >
+            <div class="cert-thumb">
+              <img
+                src="./Picture/DoanHoi/Chứng nhận tham gioa giao lưu sinh viên Việt hàn.jpg"
+                alt="Chứng nhận tham gia chương trình Giao lưu Văn hóa Quốc tế giữa DUE và Sahmyook University Hàn Quốc"
+                loading="lazy"
+              />
+              <span class="cert-zoom-hint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6M8 11h6"></path>
+                </svg>
+                Xem lớn
+              </span>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta">
+                <span class="badge badge-blue">Giao lưu Quốc tế</span>
+                <span class="cert-date">16/01/2026</span>
+              </div>
+              <h4 class="cert-title">Giao lưu Văn hóa Quốc tế DUE × Sahmyook University (Hàn Quốc)</h4>
+              <p class="cert-issuer">
+                Chứng nhận tham gia tích cực chương trình giao lưu sinh viên quốc tế do Trường ĐH Kinh tế – ĐH Đà Nẵng cấp.
+              </p>
+            </div>
+          </article>
+
+          <!-- Cert 3: Giấy khen Tình nguyện Xã Vu Gia -->
+          <article
+            class="cert-card reveal"
+            data-category="community"
+            data-src="./Picture/DoanHoi/Giấy khen tình nguyện của xã Vu Gia.jpg"
+            data-title="Giấy khen Chương trình Tình nguyện “Nắng Xuân XI – Góp Nắng Gửi Xuân”"
+            data-issuer="Ban Chấp hành Đoàn TNCS Hồ Chí Minh Xã Vu Gia • 06/02/2026 (QĐ số 14-QĐ/ĐTN)"
+            tabindex="0"
+            role="button"
+            aria-label="Xem ảnh Giấy khen tình nguyện xã Vu Gia"
+          >
+            <div class="cert-thumb">
+              <img
+                src="./Picture/DoanHoi/Giấy khen tình nguyện của xã Vu Gia.jpg"
+                alt="Giấy khen đóng góp tích cực trong chương trình Tình nguyện Nắng Xuân XI tại Xã Vu Gia"
+                loading="lazy"
+              />
+              <span class="cert-zoom-hint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6M8 11h6"></path>
+                </svg>
+                Xem lớn
+              </span>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta">
+                <span class="badge badge-emerald">Tình nguyện</span>
+                <span class="cert-date">06/02/2026</span>
+              </div>
+              <h4 class="cert-title">Giấy khen Tình nguyện “Nắng Xuân XI – Góp Nắng Gửi Xuân”</h4>
+              <p class="cert-issuer">
+                BCH Đoàn TNCS Hồ Chí Minh Xã Vu Gia trao tặng vì đóng góp tích cực cho hoạt động tình nguyện cộng đồng năm 2026.
+              </p>
+            </div>
+          </article>
+
+          <!-- Cert 4: Tuyên dương Đoàn viên tình nguyện Xã Phú Ninh -->
+          <article
+            class="cert-card reveal"
+            data-category="community"
+            data-src="./Picture/DoanHoi/Tuyên Dương đoàn viên có thành tích trong công cuộc tình nguyện Xã Phú ninh.jpg"
+            data-title="Tuyên dương Đoàn viên xuất sắc trong hoạt động tình nguyện năm 2025"
+            data-issuer="Thành đoàn Đà Nẵng – BCH Đoàn Xã Phú Ninh • 25/11/2025 (QĐ số 09/QĐ-ĐTN)"
+            tabindex="0"
+            role="button"
+            aria-label="Xem ảnh Tuyên dương đoàn viên tình nguyện Xã Phú Ninh"
+          >
+            <div class="cert-thumb">
+              <img
+                src="./Picture/DoanHoi/Tuyên Dương đoàn viên có thành tích trong công cuộc tình nguyện Xã Phú ninh.jpg"
+                alt="Tuyên dương Đoàn viên có thành tích xuất sắc trong hoạt động tình nguyện tại Xã Phú Ninh năm 2025"
+                loading="lazy"
+              />
+              <span class="cert-zoom-hint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6M8 11h6"></path>
+                </svg>
+                Xem lớn
+              </span>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta">
+                <span class="badge badge-emerald">Đoàn – Hội</span>
+                <span class="cert-date">25/11/2025</span>
+              </div>
+              <h4 class="cert-title">Tuyên dương Đoàn viên xuất sắc hoạt động tình nguyện 2025</h4>
+              <p class="cert-issuer">
+                Thành đoàn Đà Nẵng – BCH Đoàn Xã Phú Ninh ghi nhận đóng góp xuất sắc cho phong trào tình nguyện tại địa phương.
+              </p>
+            </div>
+          </article>
+
+          <!-- Cert 5: Thanh niên tiên tiến làm theo lời Bác -->
+          <article
+            class="cert-card reveal"
+            data-category="community"
+            data-src="./Picture/DoanHoi/Thanh niên tiên tiến.jpg"
+            data-title="Tuyên dương Gương Thanh niên tiên tiến làm theo lời Bác năm 2025"
+            data-issuer="Thành đoàn Đà Nẵng – BCH Đoàn Xã Phú Ninh • 14/10/2025 (QĐ số 07/QĐ-ĐTN)"
+            tabindex="0"
+            role="button"
+            aria-label="Xem ảnh Tuyên dương Gương Thanh niên tiên tiến làm theo lời Bác 2025"
+          >
+            <div class="cert-thumb">
+              <img
+                src="./Picture/DoanHoi/Thanh niên tiên tiến.jpg"
+                alt="Tuyên dương Gương Thanh niên tiên tiến làm theo lời Bác năm 2025 của Võ Văn Việt"
+                loading="lazy"
+              />
+              <span class="cert-zoom-hint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                  <path d="M11 8v6M8 11h6"></path>
+                </svg>
+                Xem lớn
+              </span>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta">
+                <span class="badge badge-gold">Tuyên dương</span>
+                <span class="cert-date">14/10/2025</span>
+              </div>
+              <h4 class="cert-title">Gương Thanh niên tiên tiến làm theo lời Bác năm 2025</h4>
+              <p class="cert-issuer">
+                Thành đoàn Đà Nẵng – BCH Đoàn Xã Phú Ninh tuyên dương đoàn viên tiêu biểu trong rèn luyện và cống hiến.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: NGƯỜI THAM CHIẾU
+         ==================================================================== -->
+    <section class="section" id="references">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">06 • Người tham chiếu</span>
+          <h2 class="section-title">Giảng viên hướng dẫn & Bảo chứng chuyên môn</h2>
+          <p class="section-subtitle">
+            Thông tin liên hệ của quý thầy cô đã trực tiếp đồng hành và hướng dẫn tôi trong quá trình học tập và thực hiện dự án.
+          </p>
+        </div>
+
+        <div class="refs-grid">
+          <article class="ref-card reveal">
+            <div class="ref-avatar" aria-hidden="true">ĐT</div>
+            <div>
+              <h3 class="ref-name">TS. Đặng Trung Thành</h3>
+              <p class="ref-role">
+                GVCN – Trưởng phòng Đào tạo, Viện Nghiên cứu và Đào tạo Việt – Anh (VNUK), Đại học Đà Nẵng
+              </p>
+              <a href="mailto:thanh.dt@due.udn.vn" class="ref-email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>thanh.dt@due.udn.vn</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="ref-card reveal">
+            <div class="ref-avatar" aria-hidden="true">CN</div>
+            <div>
+              <h3 class="ref-name">ThS. Cao Thị Nhâm</h3>
+              <p class="ref-role">
+                Giảng viên, Trường Đại học Kinh tế – Đại học Đà Nẵng (DUE)
+              </p>
+              <a href="mailto:nhamct@due.udn.vn" class="ref-email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>nhamct@due.udn.vn</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: LIÊN HỆ
+         ==================================================================== -->
+    <section class="section" id="contact" style="padding-top: 20px;">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-info">
+            <span class="section-kicker">07 • Liên hệ</span>
+            <h2>Sẵn sàng trao đổi cơ hội Thực tập & Hợp tác</h2>
+            <p>
+              Nếu anh/chị đang tìm kiếm một thực tập sinh nhiệt huyết, có tư duy phân tích nghiệp vụ rõ ràng và tinh thần cầu tiến cho đội ngũ Triển khai phần mềm / BA, rất mong được kết nối!
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-row-label">Email</div>
+                    <a href="mailto:vanvie0973@gmail.com" class="contact-row-val">vanvie0973@gmail.com</a>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="vanvie0973@gmail.com">Sao chép</button>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-row-label">Điện thoại</div>
+                    <a href="tel:0973354367" class="contact-row-val">0973 354 367</a>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="0973354367">Sao chép</button>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-row-label">GitHub</div>
+                    <a href="https://github.com/VanViet-DUE" target="_blank" rel="noopener noreferrer" class="contact-row-val">github.com/VanViet-DUE</a>
+                  </div>
+                </div>
+                <a href="https://github.com/VanViet-DUE" target="_blank" rel="noopener noreferrer" class="copy-btn">Truy cập</a>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-row-main">
+                  <div class="contact-row-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-row-label">Địa chỉ</div>
+                    <div class="contact-row-val">Xã Phú Ninh, TP. Đà Nẵng</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3>Gửi tin nhắn nhanh qua Email</h3>
+            <form id="quickContactForm">
+              <div class="form-group">
+                <label for="senderName">Họ tên / Đơn vị tuyển dụng</label>
+                <input
+                  type="text"
+                  id="senderName"
+                  class="form-control"
+                  placeholder="Ví dụ: Nguyễn Văn A – Công ty ABC"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="senderSubject">Tiêu đề</label>
+                <input
+                  type="text"
+                  id="senderSubject"
+                  class="form-control"
+                  placeholder="Ví dụ: Mời phỏng vấn Thực tập sinh Triển khai phần mềm"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage">Nội dung lời nhắn</label>
+                <textarea
+                  id="senderMessage"
+                  class="form-control"
+                  placeholder="Nhập nội dung trao đổi hoặc lịch phỏng vấn..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <span>Mở ứng dụng Email để gửi</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m22 2-7 20-4-9-9-4Z"></path>
+                  <path d="M22 2 11 13"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="currentYear">2026</span> <strong>Võ Văn Việt</strong> • Tin học Quản lý, Đại học Kinh tế – Đại học Đà Nẵng.</p>
+      <div class="footer-links">
+        <a href="#top">Lên đầu trang ↑</a>
+        <a href="https://github.com/VanViet-DUE" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:vanvie0973@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       LIGHTBOX MODAL FOR CERTIFICATES
+       ====================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span class="lightbox-counter" id="lightboxCounter">1 / 5</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Ảnh trước">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Ảnh tiếp theo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Đóng xem ảnh">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+
+      <div class="lightbox-caption">
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxIssuer"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
