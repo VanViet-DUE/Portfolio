@@ -1044,7 +1044,7 @@ a.meta-item:hover {
   stroke-width: 10;
   stroke-linecap: round;
   stroke-dasharray: 377;
-  stroke-dashoffset: 58.44; /* 84.5% = 3.38/4.00 */
+  stroke-dashoffset: 56.55; /* 85% = 3.4/4.00 */
   transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
